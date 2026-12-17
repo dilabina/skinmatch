@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SkinMatch – AI Skincare Recommendation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/skinmatch.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#E11D48">
+</head>
+<body>
+
+  <!-- Floating Toolbar untuk Pengujian Desktop -->
+  <div class="desktop-preview-toolbar">
+    <button class="btn-preview-toggle" onclick="window.SkinMatchApp.toggleDeviceFrame()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+      Ubah Tampilan (Mobile / Layar Penuh)
+    </button>
+  </div>
+
+  <!-- Android Device Frame Mockup -->
+  <div class="device-container" id="device-frame">
+    
+    <!-- Android Top Status Bar -->
+    <div class="android-status-bar">
+      <span id="status-bar-clock">13:30</span>
+      <div class="status-icons">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17 4h-3V2h-4v2H7v18h10V4z"/></svg>
+      </div>
+    </div>
+
+    <!-- App Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="header-logo-icon">✨</div>
+        <div class="header-title-box">
+          <h1>SkinMatch</h1>
+          <p>AI Skincare Lokal Indonesia</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon-header" title="Admin Portal Produk" onclick="window.SkinMatchApp.openAdminModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+        </button>
+        <button class="btn-icon-header" title="Produk Favorit" onclick="window.SkinMatchApp.switchTab('tab-favorites')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span class="badge-counter" id="fav-count-badge" style="display: none;">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Viewport Scrollable Area -->
+    <main class="app-viewport" id="app-viewport">
+
+      <!-- ========================================== -->
+      <!-- TAB 1: BERANDA & KUIS ANALISIS KULIT AI     -->
+      <!-- ========================================== -->
+      <section id="tab-home" class="app-tab-view active-tab">
+        <div class="hero-card">
+          <div class="hero-pill">🇮🇩 100% Produk Lokal Resmi BPOM</div>
+          <h2 class="hero-title">Temukan Skincare Lokal Tepat Sesuai Kulitmu</h2>
+          <p class="hero-desc">Sistem AI pintar SkinMatch mencocokkan kondisi kulit, permasalahan wajah, dan kandungan aktif dari brand lokal terbaik Indonesia.</p>
+        </div>
+
+        <!-- Kartu Kuis Diagnostik AI -->
+        <div class="quiz-card">
+          <div class="section-head">
+            <h3 class="section-title"><span>🧬</span> Analisis Kondisi Kulit</h3>
+            <span class="quiz-step-indicator">Langkah 1 dari 3</span>
+          </div>
+
+          <label style="font-size: 11px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 8px;">1. Apa jenis kulit wajah Anda saat ini?</label>
+          <div class="quiz-option-grid">
+            <button class="quiz-btn-choice quiz-type-btn selected" data-type="berminyak">
+              <span class="choice-icon">💧</span>
+              <span>Berminyak</span>
+            </button>
+            <button class="quiz-btn-choice quiz-type-btn" data-type="kering">
+              <span class="choice-icon">🏜️</span>
+              <span>Kering</span>
+            </button>
+            <button class="quiz-btn-choice quiz-type-btn" data-type="kombinasi">
+              <span class="choice-icon">⚖️</span>
+              <span>Kombinasi</span>
+            </button>
+            <button class="quiz-btn-choice quiz-type-btn" data-type="sensitif">
+              <span class="choice-icon">🌸</span>
+              <span>Sensitif</span>
+            </button>
+          </div>
+
+          <label style="font-size: 11px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 8px;">2. Permasalahan kulit yang sedang dialami (Bisa pilih lebih dari satu):</label>
+          <div class="quiz-concerns-chips">
+            <div class="concern-chip quiz-concern-chip selected" data-concern="jerawat">
+              <span>🔴</span> Jerawat Aktif
+            </div>
+            <div class="concern-chip quiz-concern-chip" data-concern="bekas_jerawat">
+              <span>🌑</span> Bekas Jerawat (PIH/PIE)
+            </div>
+            <div class="concern-chip quiz-concern-chip" data-concern="kusam">
+              <span>☁️</span> Kulit Kusam
+            </div>
+            <div class="concern-chip quiz-concern-chip" data-concern="kering_dehidrasi">
+              <span>🌾</span> Kering Dehidrasi
+            </div>
+            <div class="concern-chip quiz-concern-chip selected" data-concern="kemerahan">
+              <span>🩹</span> Kemerahan / Iritasi
+            </div>
+            <div class="concern-chip quiz-concern-chip" data-concern="komedo">
+              <span>⚫</span> Komedo Membandel
+            </div>
+            <div class="concern-chip quiz-concern-chip" data-concern="pori_besar">
+              <span>🔍</span> Pori-Pori Besar
+            </div>
+            <div class="concern-chip quiz-concern-chip" data-concern="garis_halus">
+              <span>⏳</span> Garis Halus & Penuaan
+            </div>
+          </div>
+
+          <label style="font-size: 11px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 8px;">3. Tingkat sensitivitas terhadap bahan aktif:</label>
+          <div class="quiz-option-grid grid-3" style="margin-bottom: 16px;">
+            <button class="quiz-btn-choice quiz-sens-btn" data-sens="rendah">
+              <span class="choice-icon">🛡️</span>
+              <span>Rendah</span>
+            </button>
+            <button class="quiz-btn-choice quiz-sens-btn selected" data-sens="sedang">
+              <span class="choice-icon">🌿</span>
+              <span>Sedang</span>
+            </button>
+            <button class="quiz-btn-choice quiz-sens-btn" data-sens="tinggi">
+              <span class="choice-icon">⚠️</span>
+              <span>Tinggi</span>
+            </button>
+          </div>
+
+          <button id="btn-start-analysis" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            Analisis Kulit & Rekomendasikan Produk Lokal
+          </button>
+        </div>
+
+        <!-- Quick Access Brand Lokal Preview -->
+        <div class="section-head">
+          <h3 class="section-title"><span>🏷️</span> Brand Lokal Pilihan</h3>
+          <a href="javascript:void(0)" onclick="window.SkinMatchApp.switchTab('tab-brands')" style="font-size: 11px; color: var(--primary); font-weight: 700; text-decoration: none;">Lihat Semua &rarr;</a>
+        </div>
+        <div style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px;">
+          <div class="brand-card" style="min-width: 130px; padding: 10px; text-align: center; align-items: center;" onclick="window.SkinMatchApp.openBrandDetailModal('somethinc')">
+            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=120&q=80" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
+            <div style="font-size: 12px; font-weight: 800; margin-top: 4px;">Somethinc</div>
+            <div style="font-size: 10px; color: var(--text-muted);">Actives Expert</div>
+          </div>
+          <div class="brand-card" style="min-width: 130px; padding: 10px; text-align: center; align-items: center;" onclick="window.SkinMatchApp.openBrandDetailModal('azarine')">
+            <img src="https://images.unsplash.com/photo-1512290900672-1f4142f153a7?auto=format&fit=crop&w=120&q=80" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
+            <div style="font-size: 12px; font-weight: 800; margin-top: 4px;">Azarine</div>
+            <div style="font-size: 10px; color: var(--text-muted);">Sunscreen King</div>
+          </div>
+          <div class="brand-card" style="min-width: 130px; padding: 10px; text-align: center; align-items: center;" onclick="window.SkinMatchApp.openBrandDetailModal('wardah')">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=120&q=80" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
+            <div style="font-size: 12px; font-weight: 800; margin-top: 4px;">Wardah</div>
+            <div style="font-size: 10px; color: var(--text-muted);">Halal Pioneer</div>
+          </div>
+          <div class="brand-card" style="min-width: 130px; padding: 10px; text-align: center; align-items: center;" onclick="window.SkinMatchApp.openBrandDetailModal('avoskin')">
+            <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=120&q=80" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
+            <div style="font-size: 12px; font-weight: 800; margin-top: 4px;">Avoskin</div>
+            <div style="font-size: 10px; color: var(--text-muted);">Green Beauty</div>
+          </div>
+          <div class="brand-card" style="min-width: 130px; padding: 10px; text-align: center; align-items: center;" onclick="window.SkinMatchApp.openBrandDetailModal('npure')">
+            <img src="https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?auto=format&fit=crop&w=120&q=80" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
+            <div style="font-size: 12px; font-weight: 800; margin-top: 4px;">N'Pure</div>
+            <div style="font-size: 10px; color: var(--text-muted);">Cica Nusantara</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: REKOMENDASI AI KHUSUS PRODUK LOKAL   -->
+      <!-- ========================================== -->
+      <section id="tab-recommendations" class="app-tab-view">
+        <div id="recommendations-container">
+          <!-- Diisi dinamis oleh JavaScript -->
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: HALAMAN BRAND LOKAL INDONESIA       -->
+      <!-- ========================================== -->
+      <section id="tab-brands" class="app-tab-view">
+        <div class="section-head">
+          <h2 class="section-title"><span>🇮🇩</span> Brand Lokal Indonesia</h2>
+          <span style="font-size: 11px; color: var(--text-muted);">Database 18 Merek Resmi</span>
+        </div>
+
+        <!-- Filter Brand Spesifik -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;">
+          <div>
+            <label style="font-size: 10px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 2px;">Filter Kulit Cocok:</label>
+            <select id="brand-page-filter-skin" class="form-control" style="font-size: 11px; padding: 6px;">
+              <option value="all">Semua Jenis Kulit</option>
+              <option value="berminyak">Kulit Berminyak</option>
+              <option value="kering">Kulit Kering</option>
+              <option value="kombinasi">Kulit Kombinasi</option>
+              <option value="sensitif">Kulit Sensitif</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 10px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 2px;">Edukasi Asal Brand:</label>
+            <button class="btn-secondary" style="width: 100%; font-size: 11px; padding: 6px;" onclick="window.SkinMatchApp.openBrandEducationModal()">
+              🔍 Pembeda Origin
+            </button>
+          </div>
+        </div>
+
+        <div id="brands-container">
+          <!-- Diisi dinamis oleh JavaScript -->
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 4: KATALOG & FILTER PENCARIAN          -->
+      <!-- ========================================== -->
+      <section id="tab-catalog" class="app-tab-view">
+        <!-- Search Input -->
+        <div class="search-container">
+          <div class="search-input-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" style="margin-right: 8px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="catalog-search-input" placeholder="Cari nama produk, brand, atau kandungan...">
+          </div>
+        </div>
+
+        <!-- Category Horizontal Filter Chips (10 Kategori Sesuai Prompt) -->
+        <div class="filter-scroll-chips">
+          <button class="filter-chip-btn cat-filter-chip active" data-cat="all">Semua Kategori</button>
+          <button class="filter-chip-btn cat-filter-chip" data-cat="Facial Wash">Facial Wash</button>
+          <button class="filter-chip-btn cat-filter-chip" data-cat="Micellar Water">Micellar Water</button>
+          <button class="filter-chip-btn cat-filter-chip" data-cat="Toner">Toner</button>
+          <button class="filter-chip-btn cat-filter-chip" data-cat="Serum">Serum</button>
+          <button class="filter-chip-btn cat-filter-chip" data-cat="Essence">Essence</button>
+          <button class="filter-chip-btn cat-filter-chip" data-cat="Moisturizer">Moisturizer</button>
+          <button class="filter-chip-btn cat-filter-chip" data-cat="Sunscreen">Sunscreen</button>
+          <button class="filter-chip-btn cat-filter-chip" data-cat="Acne Treatment">Acne Treatment</button>
+          <button class="filter-chip-btn cat-filter-chip" data-cat="Exfoliating Treatment">Exfoliating Treatment</button>
+          <button class="filter-chip-btn cat-filter-chip" data-cat="Eye Cream">Eye Cream</button>
+        </div>
+
+        <!-- Filter Dropdown & Urutan -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+          <div>
+            <label style="font-size: 10px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 2px;">Jenis Kulit:</label>
+            <select id="catalog-skin-filter" class="form-control" style="font-size: 11px; padding: 6px;">
+              <option value="all">Semua Jenis Kulit</option>
+              <option value="berminyak">Kulit Berminyak</option>
+              <option value="kering">Kulit Kering</option>
+              <option value="kombinasi">Kulit Kombinasi</option>
+              <option value="sensitif">Kulit Sensitif</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 10px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 2px;">Masalah Kulit:</label>
+            <select id="catalog-concern-filter" class="form-control" style="font-size: 11px; padding: 6px;">
+              <option value="all">Semua Masalah</option>
+              <option value="jerawat">Jerawat</option>
+              <option value="bekas_jerawat">Bekas Jerawat</option>
+              <option value="kusam">Kulit Kusam</option>
+              <option value="kering_dehidrasi">Kering Dehidrasi</option>
+              <option value="kemerahan">Kemerahan / Barrier</option>
+              <option value="komedo">Komedo & Pori</option>
+              <option value="garis_halus">Garis Halus</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Urutkan Harga & Slider Batas Harga -->
+        <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 10px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span style="font-size: 11px; font-weight: 700; color: var(--text-main);">Rentang Harga Maksimal:</span>
+            <span id="catalog-price-val" style="font-size: 11px; font-weight: 800; color: var(--primary);">Rp 500.000</span>
+          </div>
+          <input type="range" id="catalog-price-range" min="20000" max="500000" step="10000" value="500000" style="width: 100%; accent-color: var(--primary);">
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+            <span style="font-size: 11px; font-weight: 700; color: var(--text-muted);">Urutkan:</span>
+            <select id="catalog-sort-filter" style="font-size: 11px; border: 1px solid var(--border-light); border-radius: 4px; padding: 3px 6px;">
+              <option value="recommended">Paling Sesuai Rekomendasi</option>
+              <option value="price-low">Harga: Termurah ke Termahal</option>
+              <option value="price-high">Harga: Termahal ke Termurah</option>
+              <option value="brand-asc">Nama Brand (A-Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="catalog-count-info" style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px; font-weight: 600;"></div>
+        
+        <div class="product-grid" id="catalog-products-container">
+          <!-- Diisi dinamis oleh JavaScript -->
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 5: FAVORIT & KOMPARASI PRODUK          -->
+      <!-- ========================================== -->
+      <section id="tab-favorites" class="app-tab-view">
+        <div class="section-head">
+          <h2 class="section-title"><span>❤️</span> Produk Tersimpan</h2>
+          <button class="btn-secondary" style="font-size: 11px; padding: 6px 10px;" onclick="window.SkinMatchApp.openCompareModal()">
+            ⚖️ Bandingkan (<span id="compare-badge-count">0</span>)
+          </button>
+        </div>
+
+        <div id="favorites-empty-state" style="text-align: center; padding: 60px 20px; color: var(--text-muted); display: none;">
+          <div style="font-size: 44px; margin-bottom: 10px;">🤍</div>
+          <h3 style="font-size: 15px; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Belum ada produk favorit</h3>
+          <p style="font-size: 12px; line-height: 1.45; margin-bottom: 16px;">Tandai produk skincare lokal yang Anda sukai dengan menekan ikon hati.</p>
+          <button class="btn-primary" style="display: inline-flex; width: auto; padding: 10px 18px;" onclick="window.SkinMatchApp.switchTab('tab-catalog')">Jelajahi Produk Lokal</button>
+        </div>
+
+        <div class="product-grid" id="favorites-product-grid">
+          <!-- Diisi dinamis oleh JavaScript -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Android Bottom Navigation Bar -->
+    <nav class="android-nav-bar">
+      <button class="nav-item active" data-tab="tab-home">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>Beranda</span>
+      </button>
+
+      <button class="nav-item" data-tab="tab-recommendations">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+        <span>Rekomendasi</span>
+      </button>
+
+      <button class="nav-item" data-tab="tab-brands">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+        <span>Brand Lokal</span>
+      </button>
+
+      <button class="nav-item" data-tab="tab-catalog">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span>Katalog</span>
+      </button>
+
+      <button class="nav-item" data-tab="tab-favorites">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        <span>Favorit <span id="nav-fav-count"></span></span>
+      </button>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- MODAL 1: DETAIL PRODUK LENGKAP & BPOM      -->
+    <!-- ========================================== -->
+    <div id="product-detail-modal" class="modal-overlay">
+      <div class="modal-bottom-sheet">
+        <div class="sheet-handle"></div>
+        <button class="sheet-close-btn" onclick="window.SkinMatchApp.closeModal('product-detail-modal')">✕</button>
+        <div id="product-detail-content"></div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 2: DETAIL BRAND LOKAL INDONESIA      -->
+    <!-- ========================================== -->
+    <div id="brand-detail-modal" class="modal-overlay">
+      <div class="modal-bottom-sheet">
+        <div class="sheet-handle"></div>
+        <button class="sheet-close-btn" onclick="window.SkinMatchApp.closeModal('brand-detail-modal')">✕</button>
+        <div id="brand-detail-content"></div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 3: EDUKASI ASAL MEREK & KLARIFIKASI  -->
+    <!-- ========================================== -->
+    <div id="brand-education-modal" class="modal-overlay">
+      <div class="modal-bottom-sheet">
+        <div class="sheet-handle"></div>
+        <button class="sheet-close-btn" onclick="window.SkinMatchApp.closeModal('brand-education-modal')">✕</button>
+        <div id="brand-education-content"></div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 4: KOMPARASI PRODUK BERDAMPINGAN     -->
+    <!-- ========================================== -->
+    <div id="compare-modal" class="modal-overlay">
+      <div class="modal-bottom-sheet" style="max-height: 92%;">
+        <div class="sheet-handle"></div>
+        <button class="sheet-close-btn" onclick="window.SkinMatchApp.closeModal('compare-modal')">✕</button>
+        <div class="section-head" style="margin-bottom: 12px;">
+          <h2 class="section-title"><span>⚖️</span> Komparasi Produk Skincare</h2>
+        </div>
+        <div id="compare-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 5: ADMIN PORTAL CRUD DATABASE PRODUK -->
+    <!-- ========================================== -->
+    <div id="admin-modal" class="modal-overlay">
+      <div class="modal-bottom-sheet" style="max-height: 94%;">
+        <div class="sheet-handle"></div>
+        <button class="sheet-close-btn" onclick="window.SkinMatchApp.closeModal('admin-modal')">✕</button>
+        
+        <div class="section-head" style="margin-bottom: 6px;">
+          <h2 class="section-title"><span>⚙️</span> Portal Admin Database Produk</h2>
+          <span class="badge-tag badge-bpom">CRUD Manajemen</span>
+        </div>
+        <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 14px;">Tambah, perbarui harga, edit kandungan, atau hapus produk dari database lokal.</p>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
+          <button class="btn-secondary" style="font-size: 11px; padding: 6px 10px;" onclick="window.SkinMatchApp.exportDatabaseJSON()">📥 Export JSON</button>
+          <button class="btn-secondary" style="font-size: 11px; padding: 6px 10px; color: var(--danger);" onclick="window.SkinMatchApp.resetDatabaseToDefault()">🔄 Reset ke Default BPOM</button>
+        </div>
+
+        <!-- Form Tambah / Edit -->
+        <div style="background: #F8FAFC; border: 1px solid var(--border-light); border-radius: 12px; padding: 14px; margin-bottom: 16px;">
+          <h4 id="admin-form-title" style="font-size: 13px; font-weight: 800; margin-bottom: 10px; color: var(--text-main);">Tambah / Edit Produk Skincare</h4>
+          <form id="admin-product-form">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <div class="form-group">
+                <label>Product ID *</label>
+                <input type="text" id="form-prod-id" class="form-control" required placeholder="misal: wrd-hydra-gel">
+              </div>
+              <div class="form-group">
+                <label>Brand Name *</label>
+                <input type="text" id="form-prod-brand" class="form-control" required placeholder="Wardah, Somethinc...">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Nama Produk Lengkap *</label>
+              <input type="text" id="form-prod-name" class="form-control" required placeholder="misal: Wardah Cica Gel Moisturizer">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <div class="form-group">
+                <label>Kategori Produk *</label>
+                <select id="form-prod-category" class="form-control" required>
+                  <option value="Facial Wash">Facial Wash</option>
+                  <option value="Micellar Water">Micellar Water</option>
+                  <option value="Toner">Toner</option>
+                  <option value="Serum">Serum</option>
+                  <option value="Essence">Essence</option>
+                  <option value="Moisturizer">Moisturizer</option>
+                  <option value="Sunscreen">Sunscreen</option>
+                  <option value="Acne Treatment">Acne Treatment</option>
+                  <option value="Exfoliating Treatment">Exfoliating Treatment</option>
+                  <option value="Eye Cream">Eye Cream</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Harga (IDR) <small style="color: var(--text-muted);">(Kosongkan jika belum tersedia)</small></label>
+                <input type="number" id="form-prod-price" class="form-control" placeholder="misal: 85000">
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <div class="form-group">
+                <label>Nomor Izin BPOM Asli *</label>
+                <input type="text" id="form-prod-bpom" class="form-control" required placeholder="misal: NA18201203421">
+              </div>
+              <div class="form-group">
+                <label>Link Foto Produk</label>
+                <input type="url" id="form-prod-image" class="form-control" placeholder="URL gambar produk">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Kandungan Utama (Pisahkan dengan koma)</label>
+              <input type="text" id="form-prod-ingredients" class="form-control" placeholder="Centella Asiatica, Niacinamide, Salicylic Acid">
+            </div>
+
+            <div class="form-group">
+              <label>Manfaat Produk (Pisahkan dengan baris baru)</label>
+              <textarea id="form-prod-benefits" class="form-control" rows="2" placeholder="Membersihkan kotoran pori&#10;Meredakan kemerahan jerawat"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Cara Pemakaian</label>
+              <textarea id="form-prod-instructions" class="form-control" rows="2" placeholder="Oleskan secara merata ke seluruh wajah pada pagi dan malam hari."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Deskripsi Singkat</label>
+              <textarea id="form-prod-desc" class="form-control" rows="2" placeholder="Formula ringan untuk merawat kulit..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Purchase Link (Official Store)</label>
+              <input type="url" id="form-prod-link" class="form-control" placeholder="https://shopee.co.id/...">
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-top: 10px;">
+              <button type="submit" class="btn-primary" style="flex: 1;">💾 Simpan ke Database</button>
+              <button type="button" class="btn-secondary" onclick="window.SkinMatchApp.resetProductForm()">Batal</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tabel Daftar Produk yang Tersimpan -->
+        <div class="section-head">
+          <h4 style="font-size: 13px; font-weight: 800;">Daftar Database Produk</h4>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Brand</th>
+                <th>Nama Produk</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>BPOM</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="admin-product-tbody">
+              <!-- Diisi dinamis -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Script Libraries & Engines -->
+  <script src="data/brands.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
